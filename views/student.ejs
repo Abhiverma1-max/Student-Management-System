@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registered List</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        background-image: radial-gradient(rgb(36, 187, 167), white);
+    }
+
+    .container {
+        width: 35%;
+        padding: 10px;
+        box-shadow: 0px 0px 6px rgb(253, 223, 223);
+        background-image: radial-gradient(rgb(22, 237, 151), rgb(36, 187, 167));
+    }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+
+    }
+
+    th,
+    td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        color: rgb(0, 0, 0);
+    }
+
+    tr:hover {
+        background-color: #7ed0d0;
+        transform: scale(1.001);
+    }
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    a {
+        /* text-decoration: none; */
+        color: blue;
+        font-weight: 600;
+    }
+
+    a.btn {
+        padding: 10px 15px;
+        background-color: #2848a7;
+        color: white;
+        border-radius: 4px;
+    }
+
+    a.btn:hover {
+        background-color: #3e1a85;
+    }
+
+    .btn-edit {
+        color: rgb(31, 89, 31);
+        border-radius: 4px;
+        padding: 5px;
+    }
+
+    .btn-edit:hover {
+        /* background-color: green; */
+        color: red;
+    }
+
+    .btn-delete {
+        background-color: #2848a7;
+        color: white;
+        border-radius: 4px;
+        margin-top: 8px;
+        outline: none;
+        cursor: pointer;
+        border: 0;
+
+        padding: 3px;
+    }
+
+    .btn-delete:hover {
+        background-color: red;
+    }
+</style>
+
+<body>
+    <div class="conatiner">
+        <div class="header-section">
+            <h2>All Registered User List</h2>
+            <a href="/"><i>-Login Student</i></a>
+        </div>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Gender</th>
+                    <th>Country</th>
+                    <th>Date Of Birth</th>
+                    <th>Address</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (student.length> 0) { %>
+                    <% student.forEach(function(stu) { %>
+                        <tr>
+                            <td>
+                                <%= stu.name %>
+                            </td>
+                            <td>
+                                <%= stu.email %>
+                            </td>
+                            <td>
+                                <%= stu.contact %>
+                            </td>
+                            <td>
+                                <%= stu.gender %>
+                            </td>
+                            <td>
+                                <%= stu.country %>
+                            </td>
+                            <td>
+                                <%= stu.dob %>
+                            </td>
+                            <td>
+                                <%= stu.address %>
+                            </td>
+                            <td>
+                                <%= stu.course %>
+                            </td>
+                            <td>
+                                <form action="/delete/<%= stu._id%>" method="POST" class="action-forms"
+                                    onsubmit="return confirm('Are you sure you went to delete this students?')">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="8">No Student Enrolled.</td>
+                                </tr>
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
